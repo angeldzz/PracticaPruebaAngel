@@ -1,0 +1,201 @@
+﻿@model List<InscripcionCompleta>
+
+@{
+    ViewData["Title"] = "Inscripciones Completas";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-primary">
+            <i class="bi bi-clipboard-check"></i> Inscripciones Completas
+        </h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Volver a Usuarios
+        </a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info d-flex align-items-center" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            <div>No hay inscripciones registradas.</div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var inscripcion in Model)
+            {
+                <div class="col-12">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="row g-4">
+                                <!-- Usuario Section -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="border-start border-4 border-success ps-3">
+                                        <h5 class="text-success mb-3">
+                                            <i class="bi bi-person-circle"></i> Usuario
+                                        </h5>
+                                        <div class="text-center mb-3">
+                                            @if (!string.IsNullOrEmpty(inscripcion.IMAGEN))
+                                            {
+                                                <img src="@inscripcion.IMAGEN" alt="Imagen usuario" class="rounded-circle img-thumbnail shadow-sm" style="width: 100px; height: 100px; object-fit: cover;" />
+                                            }
+                                            else
+                                            {
+                                                <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                                                    <i class="bi bi-person-fill text-white" style="font-size: 3rem;"></i>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="mb-2">
+                                            <small class="text-muted d-block">ID:</small>
+                                            <strong>@inscripcion.IDUSUARIO</strong>
+                                        </div>
+                                        <div class="mb-2">
+                                            <small class="text-muted d-block">Nombre:</small>
+                                            <strong>@inscripcion.NombreUsuario</strong>
+                                        </div>
+                                        <div class="mb-2">
+                                            <small class="text-muted d-block">Apellidos:</small>
+                                            <strong>@inscripcion.APELLIDOS</strong>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted d-block">Email:</small>
+                                            <a href="mailto:@inscripcion.EMAIL" class="text-decoration-none">
+                                                <i class="bi bi-envelope"></i> @inscripcion.EMAIL
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Curso Section -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="border-start border-4 border-info ps-3">
+                                        <h5 class="text-info mb-3">
+                                            <i class="bi bi-book"></i> Curso
+                                        </h5>
+                                        <div class="mb-2">
+                                            <small class="text-muted d-block">ID:</small>
+                                            <strong>@inscripcion.IDCURSO</strong>
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted d-block">Nombre:</small>
+                                            <h6 class="mb-0 text-primary">@inscripcion.NombreCurso</h6>
+                                        </div>
+                                        <div class="mb-2">
+                                            <small class="text-muted d-block">
+                                                <i class="bi bi-calendar-check"></i> Fecha Inicio:
+                                            </small>
+                                            <strong>@inscripcion.FECHAINICIO.ToString()</strong>
+                                        </div>
+                                        <div class="mb-2">
+                                            <small class="text-muted d-block">
+                                                <i class="bi bi-calendar-x"></i> Fecha Fin:
+                                            </small>
+                                            <strong>@inscripcion.FECHAFIN.ToString()</strong>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted d-block">Estado:</small>
+                                            @if (inscripcion.ACTIVO == true)
+                                            {
+                                                <span class="badge bg-success">
+                                                    <i class="bi bi-check-circle"></i> Activo
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">
+                                                    <i class="bi bi-x-circle"></i> Inactivo
+                                                </span>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Inscripción Section -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="border-start border-4 border-warning ps-3">
+                                        <h5 class="text-warning mb-3">
+                                            <i class="bi bi-clipboard-check"></i> Inscripción
+                                        </h5>
+                                        <div class="mb-2">
+                                            <small class="text-muted d-block">ID Inscripción:</small>
+                                            <strong>@inscripcion.id_inscripcion</strong>
+                                        </div>
+                                        <div class="mb-2">
+                                            <small class="text-muted d-block">
+                                                <i class="bi bi-clock"></i> Fecha:
+                                            </small>
+                                            <strong>@inscripcion.fecha_inscripcion.ToString("dd/MM/yyyy HH:mm")</strong>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted d-block">Quiere ser Capitán:</small>
+                                            @if (inscripcion.quiere_ser_capitan == true)
+                                            {
+                                                <span class="badge bg-primary">
+                                                    <i class="bi bi-star-fill"></i> Sí
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">
+                                                    <i class="bi bi-dash-circle"></i> No
+                                                </span>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Evento y Actividad Section -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="border-start border-4 border-primary ps-3 mb-3">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="bi bi-calendar-event"></i> Evento
+                                        </h5>
+                                        <div class="mb-2">
+                                            <small class="text-muted d-block">ID Evento:</small>
+                                            <strong>@inscripcion.id_evento</strong>
+                                        </div>
+                                        <div class="mb-2">
+                                            <small class="text-muted d-block">
+                                                <i class="bi bi-person-badge"></i> ID Profesor:
+                                            </small>
+                                            <strong>@inscripcion.IdProfesor</strong>
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted d-block">
+                                                <i class="bi bi-clock"></i> Fecha:
+                                            </small>
+                                            <strong>@inscripcion.fecha_evento.ToString("dd/MM/yyyy HH:mm")</strong>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="border-start border-4 border-secondary ps-3">
+                                        <h6 class="text-secondary mb-2">
+                                            <i class="bi bi-activity"></i> Actividad
+                                        </h6>
+                                        <div class="mb-1">
+                                            <small class="text-muted d-block">ID Evento-Actividad:</small>
+                                            <strong>@inscripcion.IdEventoActividad</strong>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted d-block">ID Actividad:</small>
+                                            <strong>@inscripcion.IdActividad</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="mt-4 text-muted">
+            <small><i class="bi bi-info-circle"></i> Total de inscripciones: <strong>@Model.Count</strong></small>
+        </div>
+    }
+</div>
+
+
